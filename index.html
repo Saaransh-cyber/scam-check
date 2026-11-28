@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://*.workers.dev; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#14213d">
+<meta name="description" content="Paste a suspicious text, email, or link and get a scam verdict, the warning signs, and what to do next. Runs privately on your device.">
+<title>Scam Check</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z' fill='%23ffe14d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.700 8-6 8-11V5z" fill="#ffe14d"/><path d="m8.500 12 2.500 2.500 4.500-5" stroke="#14213d" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<b>Scam Check</b><span class="chip">Private, on your device</span></div></header>
+<noscript><p>Scam Check needs JavaScript turned on to work.</p></noscript>
+<main class="wrap">
+<h1>Is this message a scam?</h1>
+<p class="sub">Paste a text, email, or link. Get a verdict, the proof behind it, and what to do next.</p>
+<div class="card">
+<textarea id="t" maxlength="5000" placeholder="Paste the message here…" aria-label="Message to check"></textarea>
+<div class="row"><button class="p" id="go">Check message</button><button id="pb">Paste</button><button id="ex">Example</button><button id="clr">Clear</button></div>
+<p class="sm m10">Nothing you paste leaves this device.</p>
+</div>
+
+<div class="card" id="res" hidden aria-live="polite">
+<div class="vd" id="vd"><div class="ring"><svg viewBox="0 0 36 36" width="76" height="76"><circle cx="18" cy="18" r="15.900" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="3.500"/><circle id="rg" cx="18" cy="18" r="15.900" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg><span id="pc"></span></div>
+<div><h2 id="vt" tabindex="-1"></h2><p id="vs"></p></div></div>
+<span class="pill" id="ty" hidden></span>
+<p class="sm m6">Your message, with the warning signs marked:</p>
+<div class="msg" id="hl"></div>
+<h2>Why we flagged it</h2><ul id="sg"></ul>
+<div id="lks" hidden><h2>Where the links really go</h2><div id="lkl"></div></div>
+<h2>What to do</h2><ul id="act"></ul>
+<div id="ai" hidden><h2>AI second opinion</h2><p class="sm" id="ainote"></p><button id="aib">Ask AI for a second opinion</button><div id="aio" hidden></div></div>
+<details><summary>Already clicked or paid?</summary>
+<ul class="mt10"><li><b>Only tapped a link:</b> close the page and don’t enter anything. Keep your phone updated.</li><li><b>Entered a password:</b> change it now everywhere you use it and turn on two-step verification.</li><li><b>Shared a code or card number:</b> call your bank using the number on your card and freeze or replace the card.</li><li><b>Sent money, crypto, or gift cards:</b> contact the payment company right away, then report at <a href="https://reportfraud.ftc.gov" target="_blank" rel="noopener noreferrer">reportfraud.ftc.gov</a> (US).</li><li><b>Gave your Social Security number:</b> go to <a href="https://identitytheft.gov" target="_blank" rel="noopener noreferrer">identitytheft.gov</a> and freeze your credit.</li></ul></details>
+<div class="row"><button class="p" id="sh">Share Scam Check</button><button id="again">Check another</button></div>
+</div>
+
+<div class="card" id="hc" hidden><h2>Recent checks</h2><ul class="h" id="hs"></ul><p class="sm m0">Saved only on this device. <button id="hx" class="mini">Clear history</button></p></div>
+
+<div class="card">
+<h2>Scam or real? Today’s message</h2>
+<div class="stats"><div><b id="st">0</b><span class="sm">day streak</span></div><div><b id="sc">0</b><span class="sm">correct total</span></div></div>
+<div class="q" id="qt"></div>
+<div class="row" id="qb"><button class="p" data-a="1">Scam</button><button class="p" data-a="0">Looks real</button></div>
+<p id="qr" hidden></p>
+</div>
+<p class="sm">Scam Check looks for known warning signs and inspects link addresses. It can’t see who really sent a message, and it can’t be certain: a clean result doesn’t prove a message is safe. When in doubt, don’t tap. Contact the company using the number on its official website or the back of your card.</p>
+</main>
+<script src="config.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
